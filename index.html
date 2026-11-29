@@ -1,227 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Max Kortebein</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Max Kortebein, geospatial data scientist</title>
+  <meta name="description" content="Max Kortebein is a geospatial data scientist working on deep learning for satellite imagery, spatiotemporal sensor analysis, and GIS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar" role="navigation" aria-label="Primary">
-    <div class="brand">
-      <img 
-    src="images/portrait.jpg" 
-    alt="Portrait" 
-    class="brand-mark" 
-    style="height: 80px; width: 50px; border-radius: 50%; object-fit: cover;"
-  >
-      <span class="brand-text">Max Kortebein</span>
-    </div>
+  <a class="skip" href="#work">Skip to work</a>
 
-    <nav class="nav">
-      <a class="nav-link active" href="#home">Home</a>
-      <a class="nav-link" href="#about">About Me</a>
-      <a class="nav-link" href="#work">Work Samples</a>
-      <a class="nav-link" href="#resume">Resume</a>
-      <a class="nav-link" href="#goals">Goals</a>
+  <header class="topbar">
+    <a class="topbar-name" href="#top">Max Kortebein</a>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="Max_Kortebein_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
+  </header>
 
-      </aside>
-
-  <main class="content">
-    <section id="home" class="section hero" tabindex="-1">
-      <div class="section-inner">
-        <h1 class="typing">Hi, I’m <span class="accent">Max Kortebein</span> — GIS Specialist</h1>
-        <p>
-          I build maps, geospatial models, and conduct geospatial analyses. Scroll to explore my work, skills, and background.
-        </p>
-        <div class="cta-row">
-          <a class="btn accent-pulse" href="#work">See My Work</a>
-          <a class="btn ghost" href="#resume">View My Resume</a>
+  <main id="top">
+    <!-- Hero: the quadtree grid is drawn by script.js -->
+    <section class="hero">
+      <svg class="quadtree" id="quadtree" aria-hidden="true"></svg>
+      <div class="hero-text">
+        <h1>Max<br>Kortebein</h1>
+        <p class="lede">Geospatial data scientist. I train models on satellite imagery, analyze sensor data across space and time, and build the data pipelines in between.</p>
+        <div class="hero-meta">
+          <img src="images/portrait_sm.jpg" alt="Portrait of Max Kortebein" width="72" height="96">
+          <p>Graduate research intern at Oak Ridge National Laboratory. M.S. in Geographic Information Science at the University of Minnesota, graduating May 2027.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="Max_Kortebein_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+          <a class="btn" href="https://github.com/mkortebein8" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="mailto:mek890@gmail.com">Email me</a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section" tabindex="-1">
-      <div class="section-inner">
-        <h2>About Me</h2>
-        <p>
-          I specialize in ArcGIS, Python, and spatial data science, turning messy datasets into actionable, map-driven insight.
-          I’ve delivered maps, dashboards, and automated analysis for transportation, natural resources, and urban planning projects.
-	<br> <br>
-Below is an assortment of my relevant skills:
-        </p>
-          <div class="skills">
-          <div class="pill">ArcGIS Pro</div>
-          <div class="pill">ArcGIS Online</div>
-	<div class="pill">ModelBuilder</div>
-          <div class="pill">Experience Builder</div>
-	<div class="pill">Dashboards</div>
-        <div class="pill">StoryMaps</div>
-          <div class="pill">Python</div>
-          <div class="pill">ArcPy</div>
-          <div class="pill">Pandas</div>
-	<div class="pill">PyTorch</div>
-	<div class="pill">Numpy</div>
-          <div class="pill">Raster Analysis</div>
-          <div class="pill">Cartography</div>
-          <div class="pill">Dashboards</div>
-          <div class="pill">Artificial Intelligence</div>
-          <div class="pill">SQL</div>
-          <div class="pill">GitHub</div>
-	<div class="pill">Teaching</div>
-	<div class="pill">Intercultural Communication</div>
-	<div class="pill">Adaptibility</div>
+    <section id="work" class="section">
+      <h2>Selected work</h2>
+
+      <!-- Project 1: ORNL. Swap the illustration for a real figure once cleared for public release. -->
+      <article class="project">
+        <div class="project-text">
+          <p class="where">Oak Ridge National Laboratory, 2026 <span class="status">Research in progress</span></p>
+          <h3>Synthetic satellite imagery for disaster damage assessment</h3>
+          <p>Damage-assessment models need labeled post-disaster imagery, which is scarce for exactly the events where it matters most. I fine-tuned Stable Diffusion 3.5 Medium for change-conditioned post-disaster satellite image synthesis, training on 42,000 pre/post image pairs across 6 V100 GPUs.</p>
+          <p>I then generated 40,000+ synthetic images in five controlled damage-class mixes, fixing each tile’s random seed and background change so only the class balance differs between sets, and designed a leakage-free evaluation on a geographically held-out region.</p>
+          <ul class="tools" aria-label="Tools">
+            <li>PyTorch</li><li>Hugging Face Diffusers</li><li>Accelerate</li><li>Multi-GPU HPC</li><li>Docker</li><li>WebDataset</li>
+          </ul>
         </div>
-        <div class="cta-row">
-          <a class="btn" href="Max Kortebein's Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+        <figure class="project-fig">
+          <img src="images/damage_mix.svg" alt="Illustration: the same building footprints shown in two damage-class mixes" width="500" height="300">
+          <figcaption>Illustration of the controlled-mix idea: same footprints, different class balance. Not model output.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Project 2: air quality. Values from preliminary evaluation, July 14–18, 2026. -->
+      <article class="project flip">
+        <div class="project-text">
+          <p class="where">University of Minnesota, 2026 to present <span class="status">Research in progress</span></p>
+          <h3>Rider exposure to PM2.5 on Metro Transit buses</h3>
+          <p>How much fine particulate matter do bus riders and drivers breathe? I’m analyzing 7 months of data from 10 air quality sensors on 5 Metro Transit buses, retrieved from the Tellus and PurpleAir APIs and cleaned into 440,000+ time-aligned rows.</p>
+          <p>During the July 2026 wildfire smoke event, bus-mounted and PurpleAir sensors agreed strongly overall (r = 0.93). Which PurpleAir correction you apply matters a lot: CF=1 roughly doubles the relative error of ALT.</p>
+          <ul class="tools" aria-label="Tools">
+            <li>Python</li><li>GeoPandas</li><li>REST APIs</li><li>Spatiotemporal analysis</li><li>Sensor evaluation</li>
+          </ul>
         </div>
-
-      </div>
-
-    </section>
-
-    <section id="work" class="section" tabindex="-1">
-      <div class="section-inner">
-        <h2>Work Samples</h2>
-        <div class="grid">
-          <article class="card">
-  <img src="images/transit_raster.png" alt="Raster image of transit suitability in the Twin Cities" class="card-img">
-  <div class="card-body">
-    <h3>Metro Transit Network Analysis</h3>
-    <p>Created a network dataset of the Twin Cities, cleaned and spatially joined multiple data sources (demographics, POIs, bus shelters) to algorithmically create a new public transit route.</p>
-  </div>
-  
-  <div class="card-footer" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
-    <a class="btn small" href="https://arcg.is/1e1zqP" target="_blank" rel="noopener">View Storymap</a>
-    
-    <div class="skills">
-      <div class="pill">ArcGIS Pro</div>
-      <div class="pill">Python</div>
-      <div class="pill">ArcPy</div>
-      <div class="pill">Pandas</div>
-      <div class="pill">StoryMaps</div>
-      <div class="pill">Raster Analysis</div>
-    </div>
-  </div>
-</article>
-          <article class="card">
-  <img src="images/karst_map.png" alt="Analysis of the SE Karst Region of Minnesota" class="card-img">
-  <div class="card-body">
-    <h3>Southeast Minnesota Water Quality Analysis</h3>
-    <p>Analyzed the Karst region of southeast Minnesota to look for contaminated areas which could be prioritized for cleaning.</p>
-  </div>
-  <div class="card-footer" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
-    <a class="btn small" href="https://umn.maps.arcgis.com/apps/mapviewer/index.html?webmap=8a163f1f07ce49a5b26f7196daae997d" target="_blank" rel="noopener">View Webmap</a>
-    
-    <div class="skills">
-      <div class="pill">ArcGIS Pro</div>
-      <div class="pill">ArcGIS Online</div>
-      <div class="pill">ModelBuilder</div>
-      <div class="pill">ArcPy</div>
-      <div class="pill">Cartography</div>
-    </div>
-  </div>
-</article>
-          <article class="card">
-  <img src="images/qatar_stadium.jpeg" alt="Picture of stadium in Qatar" class="card-img">
-  <div class="card-body">
-    <h3>Qatar World Cup Raster Analysis</h3>
-    <p>Using raster calculations, I analyzed the change in landscape from before, during, and after the 2022 Qatar World Cup.</p>
-  </div>
-  <div class="card-footer" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
-    <a class="btn small" href="Qatar Raster Analysis.pdf" target="_blank" rel="noopener">View Rasters</a>
-    
-    <div class="skills">
-      <div class="pill">ArcGIS Pro</div>
-      <div class="pill">Python</div>
-      <div class="pill">Raster Analysis</div>
-      <div class="pill">Artificial Intelligence</div>
-      <div class="pill">SQL</div>
-    </div>
-  </div>
-</article>
-        </div>
-      </div>
-    </section>
-
-    <section id="resume" class="section" tabindex="-1">
-      <div class="section-inner">
-        <h2>Resume</h2>
-        <p>Download a full PDF version or browse key highlights.</p>
-        <div class="cta-row">
-          <a class="btn" href="Max Kortebein's Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
-         </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="time">September 2025–Present</span>
-            <div class="timeline-body">
-              <h3>TA for Principles of Geocomputing</h3>
-              <p>Assist students with learning Python in a geospatial context. In charge of grading, creating material, and holding office hours.</p>
-            </div>
+        <figure class="project-fig chart-fig">
+          <p class="chart-title" id="aq-title">Relative mean absolute error, PurpleAir vs bus sensors (%)</p>
+          <div class="legend" aria-hidden="true">
+            <span><i class="sw nonsmoke"></i>Non-smoke</span>
+            <span><i class="sw smoke"></i>Wildfire smoke</span>
           </div>
-          <div class="timeline-item">
-            <span class="time">September 2025-Present</span>
-            <div class="timeline-body">
-              <h3>Transportation Intern</h3>
-              <p>Maintain a geodatabase keeping track of biking infastructure at the U of M campus, and conduct analyses using travel surveys to support decision making.</p>
-            </div>
-          </div>
+          <svg class="chart" id="aq-chart" viewBox="0 0 480 250" role="img" aria-labelledby="aq-title"></svg>
+          <div class="tooltip" id="aq-tip" role="status" hidden></div>
+          <details>
+            <summary>Show data table</summary>
+            <table>
+              <thead><tr><th>Correction</th><th>Non-smoke</th><th>Smoke</th></tr></thead>
+              <tbody>
+                <tr><td>ALT</td><td>20.5%</td><td>23.7%</td></tr>
+                <tr><td>ATM</td><td>51.0%</td><td>24.2%</td></tr>
+                <tr><td>CF=1</td><td>53.8%</td><td>50.8%</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <figcaption>Preliminary, July 14–18, 2026. 840 non-smoke and 388 smoke observations.</figcaption>
+        </figure>
+      </article>
 
-
-<div class="timeline-item">
-            <span class="time">August 2023-August 2025</span>
-            <div class="timeline-body">
-              <h3>Assistant Language Teacher</h3>
-              <p>Taught English and science topics to large classes in a Japanese high school.</p>
-            </div>
-          </div>
-
-
+      <!-- Project 3: geolocator CNN -->
+      <article class="project">
+        <div class="project-text">
+          <p class="where">GEOG 5545 course project, 2026</p>
+          <h3>Where was this photo taken? A CNN geolocator</h3>
+          <p>Inspired by GeoGuessr, I trained a ResNet-50 to guess where on Earth a ground-level photo was taken. Instead of regressing coordinates, the model classifies each photo into an S2 cell.</p>
+          <p>A recursive quadtree split makes the grid adaptive: cells keep dividing where photos are dense and stay coarse over oceans and sparse regions. The best test accuracy was 37%; five training epochs took about 40 hours on one A100.</p>
+          <ul class="tools" aria-label="Tools">
+            <li>PyTorch</li><li>Torchvision</li><li>S2 geometry</li><li>Quadtrees</li><li>Folium</li>
+          </ul>
+          <a class="textlink" href="https://github.com/mkortebein8/geolocator_cnn" target="_blank" rel="noopener">View the code on GitHub</a>
         </div>
+        <figure class="project-fig">
+          <img src="images/s2_cells.svg" alt="World map of 212 adaptive S2 cells, finer over North America, Europe and East Asia" width="720" height="300">
+          <figcaption>The adaptive grid: 212 S2 cells. Darker cells are finer levels, where training photos are densest.</figcaption>
+        </figure>
+      </article>
+
+      <div class="earlier">
+        <h3>Earlier GIS coursework</h3>
+        <ul>
+          <li><a href="https://arcg.is/1e1zqP" target="_blank" rel="noopener">Metro Transit network analysis</a>: a new bus route designed from demographics, points of interest and shelter data (StoryMap)</li>
+          <li><a href="https://umn.maps.arcgis.com/apps/mapviewer/index.html?webmap=8a163f1f07ce49a5b26f7196daae997d" target="_blank" rel="noopener">Southeast Minnesota karst water quality</a>: prioritizing contaminated areas for cleanup (web map)</li>
+          <li><a href="Qatar Raster Analysis.pdf" target="_blank" rel="noopener">Qatar World Cup land change</a>: raster analysis before, during and after the 2022 tournament (PDF)</li>
+        </ul>
       </div>
     </section>
 
-    <section id="goals" class="section" tabindex="-1">
-      <div class="section-inner">
-        <h2>Goals in the next five years:</h2>
-        <div class="goals">
-		<ul>
-			<li>Complete my masters degree.</li>
-			<li>Attend the Minnesota GIS/LIS Conference in Duluth.</li>
-			<li>Obtain a full-time job in the GIS field doing rewarding work.</li>
-			<li>Build a network in the GIS industry.</li>
-			<li>Have a good work life balance.</li>
-			<li>Travel.</li>
-		</ul>
-        </div>
-        <div class="cta-row">
-          <a class="btn" href="Max Kortebein's Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
-        </div>
-      </div>
+    <section id="experience" class="section">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">May 2026 to December 2026</p>
+          <div>
+            <h3>Graduate Research Intern, Oak Ridge National Laboratory</h3>
+            <p>Generative models for post-disaster satellite imagery and damage-assessment evaluation.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">January 2026 to present</p>
+          <div>
+            <h3>Graduate Researcher, University of Minnesota</h3>
+            <p>Spatiotemporal analysis of PM2.5 exposure on Metro Transit buses.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">September 2025 to present</p>
+          <div>
+            <h3>Graduate Teaching Assistant, University of Minnesota</h3>
+            <p>Support 40+ students per semester in Principles of Geocomputing and Intermediate Spatial Data Science, develop labs and projects, and built a Python autograder for Jupyter notebook assignments.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">September 2025 to May 2026</p>
+          <div>
+            <h3>Transportation Intern, University of Minnesota</h3>
+            <p>Maintained campus bike infrastructure records and analyzed 2,000+ commuter surveys with Python and ArcGIS Pro.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">August 2023 to August 2025</p>
+          <div>
+            <h3>Assistant Language Teacher, Chiba Board of Education, Japan</h3>
+            <p>Taught English and science to 320+ high school students and mentored students for an international science exchange in Taiwan.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subhead">Education</h3>
+      <ul class="edu">
+        <li><strong>Master of Geographic Information Science</strong>, University of Minnesota, expected May 2027</li>
+        <li><strong>Bachelor of Science, Data Science</strong>, University of Wisconsin–Madison, 2023</li>
+      </ul>
     </section>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <a class="icon-btn" href="mailto:mek890@gmail.com" aria-label="Email">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-          Email
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/max-kortebein-17b50837b/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-12h4v2"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
-        <a class="icon-btn" href="https://github.com/mkortebein" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-3a4.6 4.6 0 0 0-1-3.5c3 0 6-2 6-5.5a5.4 5.4 0 0 0-.5-2.5 5 5 0 0 0-.1-3.5s-1.1-.4-3.6 1.3A12.3 12.3 0 0 0 12 5a12.3 12.3 0 0 0-3.8.5C5.7 3.8 4.6 4.2 4.6 4.2a5 5 0 0 0-.1 3.5A5.4 5.4 0 0 0 4 10c0 3.5 3 5.5 6 5.5-.4.5-.7 1.3-.8 2.5"/></svg>
-          GitHub
-        </a>
-      </div>
-      <p class="tiny">© <span id="year"></span> Max Kortebein. All rights reserved.</p>
-    </footer>
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Machine learning</dt><dd>PyTorch, Torchvision, TorchGeo, Hugging Face Diffusers and Accelerate, PyTorch Lightning, Weights &amp; Biases, scikit-learn</dd></div>
+        <div><dt>Remote sensing</dt><dd>Google Earth Engine, very-high-resolution optical imagery, synthetic data generation, change detection, damage assessment</dd></div>
+        <div><dt>Programming</dt><dd>Python, SQL, Bash, ArcPy, PySAL, Pandas, GeoPandas, NumPy, GDAL, Folium</dd></div>
+        <div><dt>GIS software</dt><dd>ArcGIS Pro, QGIS, ArcGIS Online</dd></div>
+        <div><dt>Compute</dt><dd>Linux, HPC clusters, multi-GPU distributed training, Docker, Git</dd></div>
+        <div><dt>Data</dt><dd>GeoParquet, DuckDB, WebDataset, GeoTIFF, PostGIS, Shapefile, GeoJSON</dd></div>
+      </dl>
+    </section>
   </main>
+
+  <footer class="footer">
+    <p>I’m looking for geospatial data science and research roles starting after I graduate in May&nbsp;2027.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:mek890@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/max-kortebein" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/mkortebein8" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="tiny">© <span id="year">2026</span> Max Kortebein</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
