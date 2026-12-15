@@ -52,55 +52,71 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   groups.forEach((g, i) => setTimeout(() => g.classList.add('on'), 150 + i * 170));
 })();
 
-/* Air quality chart: grouped columns, relative MAE by correction method */
-(function aqChart() {
-  const svg = document.getElementById('aq-chart');
-  const tip = document.getElementById('aq-tip');
+/* Air quality map: swap between PurpleAir corrections */
+(function aqMap() {
+  const img = document.getElementById('aq-map');
+  if (!img) return;
+  const buttons = img.parentElement.querySelectorAll('.seg button');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    img.src = btn.dataset.src;
+    img.alt = btn.dataset.alt;
+  }));
+})();
+
+/* GeoDuel chart: horizontal grouped bars, median error in meters on a log axis */
+(function gdChart() {
+  const svg = document.getElementById('gd-chart');
+  const tip = document.getElementById('gd-tip');
   if (!svg) return;
   const data = [
-    { k: 'ALT', non: 20.52, smoke: 23.68 },
-    { k: 'ATM', non: 51.03, smoke: 24.21 },
-    { k: 'CF=1', non: 53.78, smoke: 50.76 },
+    { k: 'CLIP + head', random: 12.6, block: 76.0 },
+    { k: 'StreetCLIP + head', sub: 'Hard and Impossible', random: 13.1, block: 83.8 },
+    { k: 'GeoCLIP + head', random: 16.46, block: 102.7 },
+    { k: 'Middle of campus', sub: 'baseline', random: 1031.5, block: 986.7 },
+    { k: 'GeoCLIP zero-shot', sub: 'Easy', random: 1183.8, block: 1207.3 },
   ];
   const series = [
-    { key: 'non', name: 'Non-smoke', color: 'var(--nonsmoke)' },
-    { key: 'smoke', name: 'Wildfire smoke', color: 'var(--smoke)' },
+    { key: 'random', name: 'Random split', color: 'var(--s1)' },
+    { key: 'block', name: '100 m blocks held out', color: 'var(--s2)' },
   ];
-  const W = 480, H = 250, L = 36, R = 8, T = 16, B = 34;
-  const ph = H - T - B, max = 60;
-  const y = v => T + ph - (v / max) * ph;
+  const W = 480, H = 270, L = 136, R = 52, T = 6, B = 24;
+  const lo = 10, hi = 2000, pw = W - L - R, ph = H - T - B;
+  const x = v => L + (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * pw;
+  const fmt = v => v >= 1000 ? `${(v / 1000).toFixed(2)} km` : `${Math.round(v)} m`;
   const el = (name, attrs, parent = svg) => {
     const n = document.createElementNS(SVGNS, name);
     Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v));
     parent.appendChild(n); return n;
   };
 
-  [0, 20, 40, 60].forEach(t => {
-    el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid' });
-    el('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end' }).textContent = t;
+  [[10, '10 m'], [100, '100 m'], [1000, '1 km']].forEach(([t, label]) => {
+    el('line', { x1: x(t), x2: x(t), y1: T, y2: T + ph, class: 'grid' });
+    el('text', { x: x(t), y: H - 6, 'text-anchor': 'middle' }).textContent = label;
   });
 
-  const band = (W - L - R) / data.length, bw = 24, gap = 2;
+  const band = ph / data.length, bh = 13, gap = 2;
   const bars = [];
   data.forEach((d, i) => {
-    const cx = L + band * i + band / 2;
-    el('text', { x: cx, y: H - 10, 'text-anchor': 'middle', class: 'cat' }).textContent = d.k;
+    const cy = T + band * i + band / 2;
+    el('text', { x: L - 10, y: d.sub ? cy - 2 : cy + 4, 'text-anchor': 'end', class: 'cat' }).textContent = d.k;
+    if (d.sub) el('text', { x: L - 10, y: cy + 13, 'text-anchor': 'end' }).textContent = d.sub;
     series.forEach((s, j) => {
       const v = d[s.key];
-      const x = cx + (j === 0 ? -bw - gap / 2 : gap / 2);
-      const top = y(v), base = y(0), r = 4;
-      const path = `M${x},${base} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${base} Z`;
+      const y0 = j === 0 ? cy - bh - gap / 2 : cy + gap / 2;
+      const end = x(v), r = 3;
+      const path = `M${L},${y0} H${end - r} Q${end},${y0} ${end},${y0 + r} V${y0 + bh - r} Q${end},${y0 + bh} ${end - r},${y0 + bh} H${L} Z`;
       const bar = el('path', { d: path, fill: s.color, class: 'bar' });
-      el('text', { x: x + bw / 2, y: top - 5, 'text-anchor': 'middle', class: 'val' }).textContent = Math.round(v);
-      const hit = el('rect', { x: x - 4, y: T, width: bw + 6, height: ph, class: 'hit', tabindex: 0,
-        'aria-label': `${d.k}, ${s.name}: ${v.toFixed(1)}% relative MAE` });
+      el('text', { x: end + 5, y: y0 + bh - 2.5, class: 'val' }).textContent = fmt(v);
+      const hit = el('rect', { x: L, y: y0 - 1, width: pw + R - 4, height: bh + 2, class: 'hit', tabindex: 0,
+        'aria-label': `${d.k}, ${s.name}: median error ${fmt(v)}` });
       bars.push(bar);
       const show = () => {
         bars.forEach(b => b.classList.toggle('dim', b !== bar));
         const box = svg.getBoundingClientRect(), fig = svg.parentElement.getBoundingClientRect();
-        tip.textContent = `${d.k}, ${s.name}: ${v.toFixed(1)}%`;
-        tip.style.left = `${box.left - fig.left + ((x + bw / 2) / W) * box.width}px`;
-        tip.style.top = `${box.top - fig.top + (top / H) * box.height - 6}px`;
+        tip.textContent = `${d.k}, ${s.name}: ${fmt(v)}`;
+        tip.style.left = `${box.left - fig.left + (end / W) * box.width}px`;
+        tip.style.top = `${box.top - fig.top + (y0 / H) * box.height - 4}px`;
         tip.hidden = false;
       };
       const hide = () => { bars.forEach(b => b.classList.remove('dim')); tip.hidden = true; };

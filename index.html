@@ -62,42 +62,93 @@
         </figure>
       </article>
 
-      <!-- Project 2: air quality. Values from preliminary evaluation, July 14–18, 2026. -->
+      <!-- Project 2: air quality. Collocation evaluation, July 14–17, 2026 (840 non-smoke, 388 smoke pairs). -->
       <article class="project flip">
         <div class="project-text">
           <p class="where">University of Minnesota, 2026 to present <span class="status">Research in progress</span></p>
           <h3>Rider exposure to PM2.5 on Metro Transit buses</h3>
           <p>How much fine particulate matter do bus riders and drivers breathe? I’m analyzing 7 months of data from 10 air quality sensors on 5 Metro Transit buses, retrieved from the Tellus and PurpleAir APIs and cleaned into 440,000+ time-aligned rows.</p>
-          <p>During the July 2026 wildfire smoke event, bus-mounted and PurpleAir sensors agreed strongly overall (r = 0.93). Which PurpleAir correction you apply matters a lot: CF=1 roughly doubles the relative error of ALT.</p>
+          <p>To see how the bus sensors compare with the regional network, I paired them with nearby PurpleAir sensors over July 14–17, 2026, a window that includes a wildfire smoke episode, and scored four PurpleAir correction methods against EPA’s sensor performance targets. Overall, the two agree closely (r = 0.92–0.93 over 1,228 pairs).</p>
+          <p>The correction method matters. In clean air, the EPA and ALT corrections land within about 2&nbsp;µg/m³ of the bus sensors and meet EPA’s error targets, while ATM and CF=1 read high. In smoke, no method meets them: EPA reads about 50&nbsp;µg/m³ below the bus sensors and CF=1 about 81 above. Mapped sensor by sensor, the EPA correction reads low at nearly every location during smoke, so the gap isn’t down to one or two bad sensors.</p>
           <ul class="tools" aria-label="Tools">
             <li>Python</li><li>GeoPandas</li><li>REST APIs</li><li>Spatiotemporal analysis</li><li>Sensor evaluation</li>
           </ul>
         </div>
-        <figure class="project-fig chart-fig">
-          <p class="chart-title" id="aq-title">Relative mean absolute error, PurpleAir vs bus sensors (%)</p>
-          <div class="legend" aria-hidden="true">
-            <span><i class="sw nonsmoke"></i>Non-smoke</span>
-            <span><i class="sw smoke"></i>Wildfire smoke</span>
+        <figure class="project-fig">
+          <div class="seg" role="group" aria-label="PurpleAir correction shown on the map">
+            <button type="button" data-src="images/aq_bias_epa.png" data-alt="Two maps of Minneapolis bus routes with PurpleAir sensors colored by relative bias under the EPA correction: mixed red and blue in non-smoke conditions, almost all blue during smoke" aria-pressed="true">EPA correction</button>
+            <button type="button" data-src="images/aq_bias_atm.png" data-alt="Two maps of Minneapolis bus routes with PurpleAir sensors colored by relative bias under the ATM correction: almost all red in non-smoke conditions, mixed during smoke" aria-pressed="false">ATM correction</button>
           </div>
-          <svg class="chart" id="aq-chart" viewBox="0 0 480 250" role="img" aria-labelledby="aq-title"></svg>
-          <div class="tooltip" id="aq-tip" role="status" hidden></div>
+          <img id="aq-map" src="images/aq_bias_epa.png" alt="Two maps of Minneapolis bus routes with PurpleAir sensors colored by relative bias under the EPA correction: mixed red and blue in non-smoke conditions, almost all blue during smoke" width="761" height="797" loading="lazy">
           <details>
             <summary>Show data table</summary>
-            <table>
-              <thead><tr><th>Correction</th><th>Non-smoke</th><th>Smoke</th></tr></thead>
-              <tbody>
-                <tr><td>ALT</td><td>20.5%</td><td>23.7%</td></tr>
-                <tr><td>ATM</td><td>51.0%</td><td>24.2%</td></tr>
-                <tr><td>CF=1</td><td>53.8%</td><td>50.8%</td></tr>
-              </tbody>
-            </table>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Correction</th><th>Period</th><th>n</th><th>r</th><th>Bias</th><th>MAE</th><th>RMSE</th></tr></thead>
+                <tbody>
+                  <tr><td>ALT</td><td>Non-smoke</td><td>840</td><td>0.82</td><td>−1.0</td><td>2.3</td><td>3.4</td></tr>
+                  <tr><td>ALT</td><td>Smoke</td><td>388</td><td>0.76</td><td>−36.8</td><td>48.0</td><td>72.1</td></tr>
+                  <tr><td>ATM</td><td>Non-smoke</td><td>840</td><td>0.81</td><td>5.4</td><td>5.7</td><td>7.2</td></tr>
+                  <tr><td>ATM</td><td>Smoke</td><td>388</td><td>0.78</td><td>−13.7</td><td>49.1</td><td>67.0</td></tr>
+                  <tr><td>CF=1</td><td>Non-smoke</td><td>840</td><td>0.79</td><td>5.7</td><td>6.0</td><td>8.0</td></tr>
+                  <tr><td>CF=1</td><td>Smoke</td><td>388</td><td>0.78</td><td>80.7</td><td>102.9</td><td>133.3</td></tr>
+                  <tr><td>EPA</td><td>Non-smoke</td><td>840</td><td>0.82</td><td>−0.5</td><td>2.2</td><td>3.3</td></tr>
+                  <tr><td>EPA</td><td>Smoke</td><td>388</td><td>0.75</td><td>−50.2</td><td>56.0</td><td>78.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Bias, MAE and RMSE in µg/m³; bias is PurpleAir minus bus. EPA targets: RMSE ≤ 7&nbsp;µg/m³ or NRMSE ≤ 30%, slope 1.0&nbsp;±&nbsp;0.35, intercept −5 to 5, R² ≥ 0.70.</p>
           </details>
-          <figcaption>Preliminary, July 14–17, 2026. 840 non-smoke and 388 smoke observations.</figcaption>
+          <figcaption>Relative bias of each PurpleAir sensor against the bus’s outdoor sensor, July 14–17, 2026. Red means PurpleAir reads higher, blue lower; circle size is the number of paired readings.</figcaption>
         </figure>
       </article>
 
-      <!-- Project 3: geolocator CNN -->
+      <!-- Project 3: GeoDuel. Test-set results from runs/random and runs/block100 in mkortebein8/UMNGuessr_Duel. -->
       <article class="project">
+        <div class="project-text">
+          <p class="where">Computer vision course project, 2026, with Shaam Adam and Miles Sterner</p>
+          <h3>GeoDuel: out-guess a geolocation model on campus</h3>
+          <p>GeoDuel is a GeoGuessr-style browser game. You see a street-level photo from the University of Minnesota’s Minneapolis campus, drop a pin where you think it was taken, and go head to head with an AI model’s guess.</p>
+          <p>We collected 14,097 Mapillary images of campus, embedded them with three CLIP backbones (CLIP, StreetCLIP and GeoCLIP), and trained a PIGEON-style head that classifies each photo into one of about 330 campus geocells, then refines among the top three.</p>
+          <p>On a random split the best model’s median error is 13&nbsp;m, but neighboring photos there are near-duplicates. With whole 100&nbsp;m blocks of campus held out, the error rises to 76–84&nbsp;m. The game’s difficulty levels are these models: Easy faces zero-shot GeoCLIP, which misses by 1.2&nbsp;km (worse than always guessing the middle of campus), Hard faces StreetCLIP on held-out blocks, and Impossible faces the random-split model.</p>
+          <ul class="tools" aria-label="Tools">
+            <li>PyTorch</li><li>CLIP / StreetCLIP / GeoCLIP</li><li>scikit-learn</li><li>Mapillary API</li><li>Leaflet</li><li>JavaScript</li>
+          </ul>
+          <div class="links">
+            <a class="textlink" href="https://z.umn.edu/geoduel" target="_blank" rel="noopener">Play GeoDuel</a>
+            <a class="textlink" href="https://github.com/mkortebein8/UMNGuessr_Duel" target="_blank" rel="noopener">View the code on GitHub</a>
+          </div>
+        </div>
+        <figure class="project-fig">
+          <img src="images/geoduel_round.jpg" alt="GeoDuel round on Hard: a campus street photo beside a map with the correct location, the player's pin 271 m away and the model's pin 210 m away" width="1400" height="876" loading="lazy">
+          <p class="chart-title" id="gd-title">Median distance error on held-out photos (log scale)</p>
+          <div class="legend" aria-hidden="true">
+            <span><i class="sw s1"></i>Random split</span>
+            <span><i class="sw s2"></i>100 m blocks held out</span>
+          </div>
+          <svg class="chart" id="gd-chart" viewBox="0 0 480 270" role="img" aria-labelledby="gd-title"></svg>
+          <div class="tooltip" id="gd-tip" role="status" hidden></div>
+          <details>
+            <summary>Show data table</summary>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Model</th><th>Random split</th><th>Blocks held out</th></tr></thead>
+                <tbody>
+                  <tr><td>CLIP + geocell head</td><td>13 m</td><td>76 m</td></tr>
+                  <tr><td>StreetCLIP + geocell head</td><td>13 m</td><td>84 m</td></tr>
+                  <tr><td>GeoCLIP + geocell head</td><td>16 m</td><td>103 m</td></tr>
+                  <tr><td>Guess the middle of campus</td><td>1,031 m</td><td>987 m</td></tr>
+                  <tr><td>GeoCLIP, zero-shot</td><td>1,184 m</td><td>1,207 m</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <figcaption>Top: a round on Hard (photo by a Mapillary contributor, CC BY-SA 4.0). Bottom: about 2,100 test photos per split.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Project 4: geolocator CNN -->
+      <article class="project flip">
         <div class="project-text">
           <p class="where">GEOG 5545 course project, 2026</p>
           <h3>Where was this photo taken? A CNN geolocator</h3>
