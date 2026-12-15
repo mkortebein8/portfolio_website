@@ -6,8 +6,8 @@
   --muted: #4A5568;
   --line: #CBD3D6;
   --accent: #B8325A;     /* false-color vegetation crimson */
-  --nonsmoke: #0E8AA0;
-  --smoke: #C0782A;
+  --s1: #0E8AA0;         /* chart series 1 */
+  --s2: #C0782A;         /* chart series 2 */
   --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --measure: 66ch;
   color-scheme: light;
@@ -135,8 +135,22 @@ figcaption { margin-top: .75rem; color: var(--muted); font-size: .88rem; line-he
 .legend { display: flex; gap: 1.25rem; font-size: .88rem; color: var(--muted); margin-bottom: .25rem; }
 .legend span { display: inline-flex; align-items: center; gap: .4rem; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.sw.nonsmoke { background: var(--nonsmoke); }
-.sw.smoke { background: var(--smoke); }
+.sw.s1 { background: var(--s1); }
+.sw.s2 { background: var(--s2); }
+.project-fig img + .chart-title { margin-top: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.table-wrap { overflow-x: auto; }
+.note { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+
+/* Segmented toggle (map correction picker) */
+.seg { display: inline-flex; margin-bottom: .75rem; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.seg button {
+  font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.2;
+  padding: .4rem .8rem; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+}
+.seg button + button { border-left: 1.5px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--paper); }
 .chart text { font-family: var(--font); fill: var(--muted); font-size: 12px; }
 .chart .val { fill: var(--ink); font-size: 12px; font-weight: 600; }
 .chart .cat { fill: var(--ink); font-size: 13px; font-weight: 600; }
